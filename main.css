@@ -1,0 +1,83 @@
+html {
+    scroll-behavior: smooth;
+    min-height: 100%;
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.16), transparent 22%),
+        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.16), transparent 18%),
+        #020617;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: transparent;
+    color: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+ul,
+p,
+button,
+span,
+input {
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+
+button {
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #06b6d4, #14b8a6);
+    color: #0f172a;
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #22d3ee, #2dd4bf);
+}
+
+.warning {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.remove-action {
+    color: #f87171;
+    font-weight: 700;
+}
+
+.remove-action:hover {
+    color: #fca5a5;
+}
+
+input::placeholder {
+    color: rgba(241, 245, 249, 0.55);
+}
+
+::selection {
+    background: rgba(34, 211, 238, 0.22);
+    color: #ffffff;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

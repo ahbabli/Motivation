@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <title>تحفيز الإنجازات اليومية</title>
+</head>
+<body class="bg-slate-950 text-slate-100">
+    <main class="mx-auto max-w-5xl px-4 py-10">
+        <div class="mb-6 flex justify-end">
+            <button id="languageToggle" class="rounded-full border border-slate-700/70 bg-slate-950/80 px-4 py-2 text-sm text-slate-100 transition hover:bg-slate-800">English</button>
+        </div>
+        <header class="mb-8 rounded-[2rem] border border-cyan-500/20 bg-slate-900/95 p-8 shadow-2xl shadow-cyan-500/10">
+            <div class="space-y-3">
+                <p class="text-cyan-300 uppercase tracking-[0.35em] text-xs">صحيفة التحفيز</p>
+                <h1 id="headerTitle" class="text-4xl font-black leading-tight">دوّن إنجازك اليوم</h1>
+                <p id="headerDescription" class="max-w-2xl text-slate-400">سجل إنجازاتك اليومية بسرعة.</p>
+            </div>
+        </header>
+
+        <section class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <article class="rounded-[2rem] border border-slate-700/80 bg-slate-900/95 p-8 shadow-xl shadow-slate-950/40">
+                <div class="space-y-6">
+                    <div class="space-y-3">
+                        <h2 id="sectionTitle" class="text-2xl font-semibold">أضف إنجازك</h2>
+                        <p id="sectionSubtitle" class="text-slate-400">اكتب إنجازك ثم اضغط حفزني.</p>
+                    </div>
+
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+                        <input id="inputAchievement" class="val flex-1 rounded-3xl border border-slate-700 bg-slate-950/90 p-4 text-start text-lg outline-none ring-2 ring-transparent transition focus:ring-cyan-400" type="text" placeholder="اكتُب إنجازك" maxlength="80" aria-label="أدخل إنجازك">
+                        <button id="btnAdd" type="button" onclick="addInjaz()" class="btn-primary rounded-3xl px-6 py-4 text-lg">إضافة</button>
+                    </div>
+
+                    <p id="warningText" class="warning hidden rounded-3xl border border-amber-400/40 bg-amber-400/10 p-4 text-start text-sm text-amber-100">يرجى إدخال إنجاز صالح.</p>
+
+                    <div class="rounded-[2rem] border border-slate-700/80 bg-slate-950/90 p-5">
+                        <div class="mb-4 flex items-center justify-between gap-4">
+                            <span id="listTitle" class="text-xl font-semibold">قائمة الإنجازات</span>
+                            <span id="counterLabel" class="text-sm text-slate-500">0 إنجاز</span>
+                        </div>
+                        <ul class="Injaz space-y-3 text-start text-lg"></ul>
+                        <div class="mt-6 flex flex-wrap gap-3 justify-end">
+                            <button class="btn btn-primary px-6 py-4" id="btnMotivate">حفزني</button>
+                            <button class="btn bg-rose-500/90 hover:bg-rose-500 text-white px-6 py-4 rounded-3xl transition" id="clearAll">مسح الكل</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <aside id="videoSection" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4">
+                <div class="w-full max-w-3xl rounded-[2rem] border border-cyan-500/20 bg-slate-900/95 p-6 shadow-2xl shadow-cyan-500/15">
+                    <div class="mb-5 flex items-center justify-between">
+                        <h2 id="videoTitle" class="text-2xl font-semibold text-cyan-100">فيديو تحفيزي</h2>
+                        <button id="closeVideo" class="rounded-full border border-slate-700/70 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 transition hover:bg-slate-800">✕</button>
+                    </div>
+                    <video controls class="w-full rounded-[1.75rem] border border-slate-700 bg-black" id="motivationVideo" src="vid/bravoo.mp4" poster="imgs/video-poster.jpg">
+                        <source src="vid/bravoo.webM">
+                        الفيديو غير مدعوم في هذا المتصفح.
+                    </video>
+                    <p id="videoNote" class="mt-4 text-slate-300">بمجرد انتهاء الفيديو، سيظهر لك ملخص الإنجازات.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="sPage hidden mt-6 rounded-[2rem] border border-cyan-400/20 bg-slate-900/95 p-8 shadow-2xl shadow-cyan-500/10">
+            <div class="space-y-6" id="captureCard">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <h2 id="summaryTitle" class="text-3xl font-black">ملخص اليوم</h2>
+                        <p id="summaryDate" class="text-slate-400"> </p>
+                        <p id="summaryCountLabel" class="text-slate-400">عدد الإنجازات</p>
+                    </div>
+                    <p class="text-2xl font-semibold text-cyan-300" id="summaryCount">0 إنجاز</p>
+                </div>
+
+                <ul class="ListInjaz space-y-3 text-start text-xl"></ul>
+
+                <div class="flex flex-wrap gap-3 justify-end no-capture">
+                    <button class="btn back-button rounded-3xl border border-slate-700/80 bg-slate-950/90 px-6 py-4 transition hover:bg-slate-800" id="btnBack2">رجوع</button>
+                    <button class="btn btnSaveImage rounded-3xl bg-cyan-400 px-6 py-4 text-slate-950 hover:bg-cyan-300" id="btnSaveImage">حفظ</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-8 flex items-center justify-center text-slate-500 text-xs">
+            <span>ahbabli</span>
+        </footer>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>
